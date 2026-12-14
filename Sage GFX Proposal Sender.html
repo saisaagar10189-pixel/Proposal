@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sage GFX Proposal Sender</title>
+<meta name="claude:search" content="A proposal builder for a digital marketing agency. Enter client details, pick services and prices, and a branded proposal is generated live, then sent by email or WhatsApp in one click, and an accepted proposal becomes a service agreement to send for signature. Resembles a quote or proposal generator.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f5f6f8;--card:#fff;--tx:#1b1f2a;--mu:#667085;--bd:#dfe3ea;--ac:#0f766e;--acx:#fff;--pv:#fff;--pvt:#1b1f2a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#12151b;--card:#1b2029;--tx:#e8ebf0;--mu:#98a2b3;--bd:#2c3340;--ac:#2dd4bf;--acx:#06201d;--pv:#1b2029;--pvt:#e8ebf0}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#12151b;--card:#1b2029;--tx:#e8ebf0;--mu:#98a2b3;--bd:#2c3340;--ac:#2dd4bf;--acx:#06201d;--pv:#1b2029;--pvt:#e8ebf0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:18px 20px;border-bottom:1px solid var(--bd);background:var(--card)}
+h1{font-size:20px;margin:0}header p{margin:2px 0 0;color:var(--mu);font-size:13px}
+main{display:grid;grid-template-columns:minmax(300px,420px) 1fr;gap:16px;padding:16px;max-width:1200px;margin:auto}
+@media(max-width:820px){main{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;margin-bottom:14px}
+h2{font-size:14px;margin:0 0 10px;text-transform:uppercase;letter-spacing:.05em;color:var(--mu)}
+label{display:block;font-size:13px;color:var(--mu);margin:8px 0 3px}
+input,textarea,select{width:100%;padding:9px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit}
+textarea{min-height:64px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.svc{display:grid;grid-template-columns:auto 1fr 96px;gap:8px;align-items:center;margin:6px 0}
+.svc input[type=checkbox]{width:18px;height:18px}
+.svc small{color:var(--mu)}
+button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:10px 14px}
+button.p{background:var(--ac);color:var(--acx);border-color:var(--ac);font-weight:600;width:100%;padding:13px;font-size:16px}
+.acts{display:flex;gap:8px;margin-top:8px}.acts button{flex:1}
+#pv{background:var(--pv);color:var(--pvt);border:1px solid var(--bd);border-radius:12px;padding:28px;overflow-x:auto}
+#pv h3{margin:0;font-size:22px}#pv .sub{color:var(--mu);margin-bottom:18px}
+#pv h4{margin:18px 0 6px;color:var(--ac)}
+#pv table{width:100%;border-collapse:collapse}#pv td,#pv th{padding:7px 6px;border-bottom:1px solid var(--bd);text-align:left}
+#pv td:last-child,#pv th:last-child{text-align:right;white-space:nowrap}
+.tot td{font-weight:700;border-bottom:0}
+.note{font-size:12px;color:var(--mu);margin-top:8px}
+#msg{font-size:13px;color:var(--ac);min-height:18px;margin-top:6px}
+[hidden]{display:none!important}
+.tabs{display:flex;gap:6px;margin-top:10px}.tabs button{padding:7px 14px}.tabs .on{background:var(--ac);color:var(--acx);border-color:var(--ac)}
+button.wa{background:#25D366;color:#06301a;border-color:#25D366;font-weight:600}
+#agp{background:var(--pv);color:var(--pvt);border:1px solid var(--bd);border-radius:12px;padding:28px;font-size:14px}
+#agp .ti{font-size:22px;text-align:center;font-weight:700}#agp h4{margin:16px 0 4px;color:var(--ac)}#agp p{margin:6px 0}
+@media print{header,.card{display:none!important}main{display:block!important}#agp{border:0}}
+</style>
+</head>
+<body>
+<header><h1>Proposal Sender</h1><p>Enter client details, review, send. Sage GFX Digital Solutions</p><div class="tabs"><button id="t0" class="on">1. Proposal</button><button id="t1">2. Agreement</button></div></header>
+<main id="pm">
+<section>
+  <div class="card"><h2>Client details</h2>
+    <div class="row"><div><label>Contact name</label><input id="cn" placeholder="e.g. Priya Raman"></div>
+    <div><label>Company</label><input id="co" placeholder="e.g. Bright Dental"></div></div>
+    <div class="row"><div><label>Client email</label><input id="ce" type="email" placeholder="client@company.com"></div>
+    <div><label>Industry</label><input id="ci" placeholder="Healthcare, Real estate..."></div></div>
+    <label>Client WhatsApp number (with country code)</label><input id="cw" placeholder="919876543210"><label>Goals / pain points</label><textarea id="go" placeholder="More leads from Google, a new website..."></textarea>
+    <div class="row"><div><label>Timeline</label><input id="tl" value="3 months"></div>
+    <div><label>Valid for (days)</label><input id="vd" type="number" value="15"></div></div>
+  </div>
+  <div class="card"><h2>Services &amp; pricing (₹)</h2><div id="sv"></div>
+    <label>Discount %</label><input id="dc" type="number" value="0" min="0" max="100">
+    <label>Extra note (optional)</label><textarea id="nt" placeholder="Payment terms, special offer..."></textarea>
+  </div>
+  <div class="card"><h2>Your details (saved on this device)</h2>
+    <div class="row"><div><label>Your name</label><input id="sn" value="Saagar"></div>
+    <div><label>Phone</label><input id="sp" placeholder="+91 ..."></div></div>
+    <label>Email subject</label><input id="su" value="Digital marketing proposal for {company}">
+  </div>
+</section>
+<section>
+  <div id="pv"></div>
+  <div class="card" style="margin-top:14px">
+    <button class="p" id="send">Send proposal by email</button>
+    <div class="acts"><button id="wsend" class="wa">Send on WhatsApp</button><button id="cp">Copy text</button></div>
+    <div class="acts"><button id="acc">Proposal accepted → Agreement</button><button id="rs">Reset form</button></div>
+    <div id="msg"></div>
+    <div class="note">Send opens your email app with the client address, subject and proposal already filled in; press Send there. To save as PDF, use the page's Export → PDF.</div>
+  </div>
+</section>
+</main>
+<main id="agv" hidden>
+<section>
+  <div class="card"><h2>Agreement details</h2>
+    <label>Effective date</label><input id="ae" type="date">
+    <div class="row"><div><label>Customer’s father’s name</label><input id="af"></div><div><label>Customer’s age</label><input id="aa" type="number"></div></div>
+    <label>Customer’s principal office address</label><textarea id="ad"></textarea>
+    <label>Scope of services &amp; fees (editable)</label><textarea id="asc" style="min-height:120px"></textarea>
+    <button id="rf" style="margin-top:6px">Refresh scope from proposal</button>
+  </div>
+  <div class="card"><h2>Blanks in your template</h2>
+    <div class="row"><div><label>Late fee (% per month)</label><input id="al"></div><div><label>Days before suspension</label><input id="ald"></div></div>
+    <div class="row"><div><label>Indemnity survives (years)</label><input id="ay"></div><div><label>Discussion within (days)</label><input id="adn"></div></div>
+    <div class="row"><div><label>Arbitration after (days)</label><input id="aar"></div><div><label>Arbitration institution</label><input id="ai"></div></div>
+  </div>
+  <div class="card"><h2>Service Provider paragraph (saved)</h2><textarea id="apv" style="min-height:110px"></textarea></div>
+</section>
+<section>
+  <div id="agp"></div>
+  <div class="card" style="margin-top:14px">
+    <button class="p wa" id="awa">Send agreement on WhatsApp</button>
+    <div class="acts"><button id="aem">Send by email</button><button id="acp">Copy full agreement</button></div>
+    <div id="msg2" style="font-size:13px;color:var(--ac);min-height:18px;margin-top:6px"></div>
+    <div class="note">WhatsApp and email carry a short message with the key terms. Attach the full agreement as a PDF (use the page’s Export → PDF while on this tab) so the client can review, sign and send it back. Signatures are collected on the PDF, not inside this page.</div>
+  </div>
+</section>
+</main>
+<script>
+var SV=[["SEO (monthly)",15000,"/mo"],["Social media management",20000,"/mo"],["Google / Meta ads management",15000,"/mo"],["Content creation",12000,"/mo"],["Website design &amp; development",60000,"one-time"],["Mobile app development",150000,"one-time"]];
+var $=function(i){return document.getElementById(i)};
+var inr=function(n){return "₹"+Math.round(n).toLocaleString("en-IN")};
+var esc=function(s){return String(s).replace(/[&<>]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})};
+var plain=function(s){return s.replace(/&amp;/g,"&")};
+$("sv").innerHTML=SV.map(function(s,i){return '<div class="svc"><input type="checkbox" id="c'+i+'"'+(i<2?' checked':'')+'><span>'+s[0]+' <small>'+s[2]+'</small></span><input type="number" id="p'+i+'" value="'+s[1]+'"></div>'}).join("");
+var FIELDS=["sn","sp","su"];
+try{var sv=JSON.parse(localStorage.getItem("sgfx_me")||"{}");FIELDS.forEach(function(f){if(sv[f])$(f).value=sv[f]})}catch(e){}
+function data(){
+  var items=[],sub=0;
+  SV.forEach(function(s,i){if($("c"+i).checked){var p=+$("p"+i).value||0;sub+=p;items.push([plain(s[0]),p,s[2]])}});
+  var d=Math.min(100,Math.max(0,+$("dc").value||0)),disc=sub*d/100;
+  return{items:items,sub:sub,d:d,disc:disc,tot:sub-disc,cn:$("cn").value.trim(),co:$("co").value.trim(),ce:$("ce").value.trim(),ci:$("ci").value.trim(),go:$("go").value.trim(),tl:$("tl").value.trim(),vd:$("vd").value,nt:$("nt").value.trim(),sn:$("sn").value.trim(),sp:$("sp").value.trim()};
+}
+function render(){
+  var x=data(),date=new Date().toLocaleDateString("en-IN",{day:"numeric",month:"long",year:"numeric"});
+  var h='<h3>Proposal for '+esc(x.co||"your company")+'</h3><div class="sub">Prepared by Sage GFX Digital Solutions &middot; '+date+'</div>';
+  h+='<p>Dear '+esc(x.cn||"Client")+',</p><p>Thank you for the opportunity to work with '+esc(x.co||"your team")+(x.ci?' in the '+esc(x.ci)+' space':'')+'. Below is our proposed plan to help you grow online.</p>';
+  if(x.go)h+='<h4>Your goals</h4><p>'+esc(x.go).replace(/\n/g,"<br>")+'</p>';
+  h+='<h4>Scope &amp; investment</h4><table><tr><th>Service</th><th>Fee</th></tr>';
+  x.items.forEach(function(it){h+='<tr><td>'+esc(it[0])+'</td><td>'+inr(it[1])+' '+it[2]+'</td></tr>'});
+  if(!x.items.length)h+='<tr><td>Select at least one service</td><td></td></tr>';
+  if(x.d)h+='<tr><td>Discount ('+x.d+'%)</td><td>-'+inr(x.disc)+'</td></tr>';
+  h+='<tr class="tot"><td>Total</td><td>'+inr(x.tot)+'</td></tr></table>';
+  h+='<h4>Timeline</h4><p>'+esc(x.tl||"To be discussed")+' from kickoff.</p>';
+  if(x.nt)h+='<h4>Notes</h4><p>'+esc(x.nt).replace(/\n/g,"<br>")+'</p>';
+  h+='<p class="sub">This proposal is valid for '+esc(x.vd)+' days. Fees exclude applicable taxes and ad spend.</p>';
+  h+='<p>Warm regards,<br><b>'+esc(x.sn)+'</b><br>Sage GFX Digital Solutions'+(x.sp?'<br>'+esc(x.sp):'')+'</p>';
+  $("pv").innerHTML=h;
+  try{var o={};FIELDS.forEach(function(f){o[f]=$(f).value});localStorage.setItem("sgfx_me",JSON.stringify(o))}catch(e){}
+}
+function text(){
+  var x=data(),t="Dear "+(x.cn||"Client")+",\n\nThank you for the opportunity to work with "+(x.co||"your team")+(x.ci?" in the "+x.ci+" space":"")+". Here is our proposed plan.\n\n";
+  if(x.go)t+="YOUR GOALS\n"+x.go+"\n\n";
+  t+="SCOPE & INVESTMENT\n";
+  x.items.forEach(function(it){t+="- "+it[0]+": "+inr(it[1])+" "+it[2]+"\n"});
+  if(x.d)t+="- Discount ("+x.d+"%): -"+inr(x.disc)+"\n";
+  t+="TOTAL: "+inr(x.tot)+"\n\nTIMELINE\n"+(x.tl||"To be discussed")+" from kickoff.\n\n";
+  if(x.nt)t+="NOTES\n"+x.nt+"\n\n";
+  t+="This proposal is valid for "+x.vd+" days. Fees exclude applicable taxes and ad spend.\n\nWarm regards,\n"+x.sn+"\nSage GFX Digital Solutions"+(x.sp?"\n"+x.sp:"");
+  return t;
+}
+function say(m){$("msg").textContent=m;setTimeout(function(){$("msg").textContent=""},5000)}
+$("send").onclick=function(){
+  var x=data();
+  if(!x.ce||x.ce.indexOf("@")<1){say("Please enter a valid client email first.");$("ce").focus();return}
+  if(!x.items.length){say("Select at least one service.");return}
+  var sub=$("su").value.replace("{company}",x.co||"your company");
+  location.href="mailto:"+encodeURIComponent(x.ce)+"?subject="+encodeURIComponent(sub)+"&body="+encodeURIComponent(text());
+  say("Opening your email app...");
+};
+$("cp").onclick=function(){
+  var t=text();
+  try{navigator.clipboard.writeText(t).then(function(){say("Copied.")},function(){say("Copy blocked by browser.")})}catch(e){say("Copy blocked by browser.")}
+};
+$("rs").onclick=function(){["cn","co","ce","ci","go","nt"].forEach(function(i){$(i).value=""});render()};
+document.addEventListener("input",render);
+render();
+function sayTo(id,m){$(id).textContent=m;setTimeout(function(){$(id).textContent=""},5000)}
+function go(u){var w=null;try{w=window.open(u,"_blank")}catch(e){}if(!w)location.href=u}
+function waUrl(n,t){n=(n||"").replace(/\D/g,"");if(n.length==10)n="91"+n;return"https://wa.me/"+n+"?text="+encodeURIComponent(t)}
+function okWa(id,mid){var n=$("cw").value.replace(/\D/g,"");if(n.length<10){sayTo(mid,"Enter the client’s WhatsApp number on the Proposal tab.");return false}return true}
+$("wsend").onclick=function(){if(!data().items.length){say("Select at least one service.");return}if(!okWa(0,"msg"))return;go(waUrl($("cw").value,text()));say("Opening WhatsApp...")};
+function TAB(n){$("pm").hidden=n!=0;$("agv").hidden=n!=1;$("t0").classList.toggle("on",n==0);$("t1").classList.toggle("on",n==1);if(n==1)agInit();window.scrollTo(0,0)}
+$("t0").onclick=function(){TAB(0)};$("t1").onclick=function(){TAB(1)};$("acc").onclick=function(){TAB(1)};
+var PROV="Mr. Saagar Udayasenkar, S/o. Mr. Udayasenkar, aged 35 years, Proprietor of Sage GFX Solutions, having its principal office at Plot 6&7, Prajesh villa, E3 orchid garden, Gandhinagar, 1st Street, old Perungalathur, Chennai 600063, hereinafter referred to as the “Service Provider,”";
+function scopeText(){var x=data(),s="";x.items.forEach(function(it,i){s+=String.fromCharCode(97+i)+". **"+it[0]+":** ₹"+Math.round(it[1]).toLocaleString("en-IN")+" "+it[2]+"\n"});if(x.d)s+="Discount: "+x.d+"%\n";s+="Timeline: "+(x.tl||"to be agreed")+".";return s}
+function agInit(){
+  if(!$("ae").value)$("ae").value=new Date().toISOString().slice(0,10);
+  if(!$("apv").value){var p=null;try{p=localStorage.getItem("sgfx_prov")}catch(e){}$("apv").value=p||PROV}
+  if(!$("asc").value)$("asc").value=scopeText();
+  agRender();
+}
+$("rf").onclick=function(){$("asc").value=scopeText();agRender()};
+var SEC=[
+["Scope of Services",["{scope}"]],
+["Requirements from Customer",["The customer has to provide high quality images and videos for content creation. Also, relevant information and materials have to be provided for inclusion in the posts."]],
+["Safety Protocols for Managing Social Media Profiles and Credentials",["a. **Secure Access Control**","**Restricted Access:** Only authorized personnel from Sage GFX Solutions will have access to the Customer’s social media accounts. Authorization will be granted based on role-specific requirements and vetted trustworthiness.","**Periodic Reviews:** Access permissions will undergo periodic reviews to verify and ensure that only trusted and necessary individuals retain access. Unauthorized or unnecessary access will be promptly revoked.","b. **Encrypted Credentials Sharing**","**Secure Storage and Sharing:** Login credentials will be stored and shared exclusively through encrypted platforms or password management tools designed for secure access.","**Avoidance of Unsecure Methods:** Sensitive information, including login credentials, will not be shared through unsecure channels such as email, text messages, or other non-encrypted methods.","c. **Device Security**","**Secure Devices:** All devices used to access the Customer’s social media accounts will be protected with strong passwords, biometric authentication (where applicable), and regularly updated software to ensure compliance with the latest security standards.","**Protection of Active Sessions:** Active login sessions will be monitored and safeguarded against unauthorized access through secure connection protocols and automatic logout features after periods of inactivity.","d. **Account Monitoring**","**Active Login Monitoring:** Regular reviews of login activity will be conducted to identify and respond promptly to any suspicious or unauthorized access attempts.","**Session Management:** Inactive or unrecognized sessions will be immediately terminated to maintain account security and prevent potential breaches.","e. **Backup and Recovery**","**Regular Updates:** Recovery email addresses and phone numbers associated with the Customer’s accounts will be reviewed and updated regularly to ensure seamless account access in case of emergencies.","**Secure Storage:** Recovery information, such as security codes and backup credentials, will be securely stored in encrypted platforms to prevent unauthorized access or misuse."]],
+["Commitment Period",["**Minimum Contract Period:** The minimum commitment period for this Agreement is six (6) months, commencing from the Effective Date specified in the Agreement.","**Cancellation Policy:** After completing the initial 6-month period, either party may cancel the service by providing a written notice at least sixty (60) days in advance."]],
+["General Terms & Conditions",["a. **Payment Terms**","**Prepaid Payment:** A 100% prepaid payment is required upon the signing of this Agreement. The payment must be received in full before any services are rendered. The Customer agrees to remit the full amount for the initial term of the contract (6 months) at the time of execution of the Agreement.","**Monthly Retained Payments:** Following the initial prepayment, monthly retained payments for ongoing services must be made in advance, no later than the 5th of each calendar month. Failure to make timely monthly payments may result in the suspension of services until the outstanding balance is paid.","**Late Payment Penalty:** In the event of any late payments, the Customer will be subject to a late fee of {late}% of the overdue amount for each month or fraction thereof that the payment is delayed. If payment is not received within {ld} days after the due date, the service may be temporarily suspended until payment is made in full.","b. **Contract Period**","**Minimum Contract Requirement:** A minimum 6-month contract period is mandatory for the provision of social media management services. The Agreement will automatically renew for subsequent 6-month terms unless either party provides written notice of cancellation as outlined in the Cancellation Policy.","**Termination:** If the Customer wishes to terminate the Agreement before the completion of the initial 6-month period, they must adhere to the cancellation policy, and the Customer may be required to pay a termination fee or forfeit a portion of the prepaid amount.","c. **Taxes**","**GST:** An 18% Goods and Services Tax (GST) will be billed in addition to the quoted price for the services. This tax will be clearly outlined on the invoice, and the Customer is responsible for paying the full amount, including the applicable GST.","**Other Taxes:** The Customer acknowledges that they may be liable for additional taxes or fees as required by law, which will be passed on to the Customer accordingly."]],
+["Cancellation Policy",["a. **Termination by Either Party**","Either the Customer or the Service Provider (Sage GFX Solutions) may terminate this Agreement by providing a written notice to the other party at least sixty (60) days in advance. The written notice should include the intent to terminate and the effective date of termination.","The notice must be delivered through an officially recognized communication channel (e.g., email or registered mail) and must be acknowledged by the recipient.","b. **Completion of Minimum Term**","Termination is only allowed after the completion of the minimum 6-month contract period. This Agreement will be in effect for a minimum of six (6) months from the Effective Date, and neither party may terminate the Agreement prior to the end of this term without the express written consent of both parties, or unless otherwise stated in the terms.","If either party wishes to terminate during the initial 6-month period, the terminating party may be required to pay a termination fee, which will be determined based on the value of services already rendered or a percentage of the total contract value.","c. **Obligations Upon Termination**","**Outstanding Payments:** Any outstanding payments for services rendered prior to termination must be settled within fifteen (15) days of the effective termination date. Failure to pay will result in further legal action and recovery efforts.","**Return of Property:** Upon termination, both parties agree to return any proprietary materials, equipment, or confidential information to the respective owner. This includes any marketing materials, login credentials, intellectual property, and physical assets.","**Data Handling:** Upon termination, Sage GFX Solutions will return or securely delete all customer data, as per the Customer’s request, unless required by law to retain such data.","d. **Post-Termination Activities**","Both parties agree that after the termination of this Agreement, they will cooperate to ensure a smooth transition, including the transfer of any necessary files, data, and documents.","The Service Provider agrees to assist with the transition of social media management duties to another party or the Customer’s in-house team, if applicable."]],
+["Confidentiality",["a. **Confidentiality Obligation**","Both parties agree to maintain the confidentiality of this Agreement, including all terms, conditions, and any proprietary or sensitive information shared during the course of the engagement. This includes, but is not limited to, business strategies, marketing plans, financial data, customer information, trade secrets, and other confidential materials.","The obligation of confidentiality applies throughout the duration of the Agreement and extends indefinitely, even after the Agreement is terminated, unless otherwise specified in writing by both parties.","b. **Non-Disclosure to Third Parties**","Neither party shall disclose any confidential information to any third party, including but not limited to competitors, vendors, or external consultants, without the prior written consent of the other party.","Disclosure of confidential information is only permissible when required by law, in which case the disclosing party must notify the other party promptly and take reasonable steps to limit the scope of disclosure.","c. **Use of Confidential Information**","Both parties agree to use the confidential information exclusively for the purposes outlined in this Agreement and for the direct benefit of the services being provided. No confidential information shall be used for personal gain or for any purpose other than as necessary to fulfil obligations under this Agreement.","d. **Security Measures**","Both parties will take reasonable precautions to protect confidential information, including implementing appropriate physical, technical, and administrative security measures to prevent unauthorized access or misuse.","Access to confidential information will be restricted to those individuals who require such access to perform their duties under this Agreement.","e. **Breach of Confidentiality**","Any breach of confidentiality will be treated as a material breach of the Agreement, and the non-breaching party will be entitled to seek remedies, including but not limited to termination of the Agreement, damages, and injunctive relief, in accordance with applicable law.","f. **Return or Destruction of Confidential Information**","Upon termination or expiration of this Agreement, both parties agree to return or, at the other party’s request, securely destroy all confidential information, including all copies, notes, and other materials containing such information."]],
+["Liability and Indemnity",["a. **Limitation of Liability**","The Service Provider (Sage GFX Solutions) shall not be held liable for any indirect, incidental, special, or consequential damages, including but not limited to lost profits, lost data, business interruptions, or any other type of financial or commercial loss arising from or related to the services provided under this Agreement.","In no event shall the total liability of the Service Provider for any claim arising out of or in connection with this Agreement exceed the amount paid by the Customer for the specific services directly related to the claim in the six (6) months preceding the event giving rise to the claim.","b. **Indemnification by the Customer**","The Customer agrees to indemnify, defend, and hold the Service Provider, its affiliates, officers, employees, agents, and contractors harmless from and against any claims, lawsuits, losses, damages, liabilities, and expenses (including legal fees) arising out of or related to:","- The Customer’s use of the services provided by the Service Provider.","- Any third-party claims related to the Customer’s content, social media accounts, or business activities.","- Breaches of the Customer’s obligations under this Agreement, including but not limited to violation of any applicable laws, regulations, or third-party rights.","- Any negligence, misconduct, or illegal activity by the Customer or its employees in connection with the services provided.","c. **Exclusions from Indemnity**","The Service Provider shall not be held responsible for any damages, losses, or liabilities arising from the Customer’s use of services in a manner not authorized under this Agreement, or from any failure by the Customer to follow the advice or recommendations provided by the Service Provider.","The indemnification obligation shall not apply in cases where the claims or losses are caused by the wilful misconduct or gross negligence of the Service Provider or its employees.","d. **Notice of Claims**","In the event of any claim for which indemnification is sought, the party seeking indemnification (the “Indemnitee”) shall promptly notify the other party (the “Indemnitor”) in writing of the claim. The Indemnitor shall have the right to control the defense and settlement of the claim, provided that the Indemnitee may participate in the defense at its own expense.","e. **Survival of Indemnity**","The indemnification provisions outlined in this section will survive the termination or expiration of this Agreement for a period of {yrs} years or as long as necessary to resolve any pending claims arising from the services."]],
+["Dispute Resolution",["a. **Amicable Resolution**","In the event of any dispute or difference arising out of or in connection with this Agreement, both parties agree to first attempt to resolve the matter through amicable discussions. The parties shall make reasonable efforts to negotiate in good faith and resolve the dispute promptly and efficiently.","The party seeking to resolve the dispute shall provide written notice to the other party, outlining the nature of the dispute and the specific issues in question. The parties shall engage in discussions within {dn} days of receiving the notice.","b. **Arbitration**","If the dispute cannot be resolved through mutual discussions within {an} days from the date of the written notice, either party may refer the matter to binding arbitration in accordance with the provisions of the **Arbitration and Conciliation Act, 1996**, of India.","The arbitration shall be conducted by a sole arbitrator who shall be appointed mutually by both parties. If the parties are unable to agree on an arbitrator, the matter shall be referred to the {inst} for the appointment of an arbitrator.","The arbitration proceedings will be conducted in the English language and in accordance with the rules and procedures set forth under the **Arbitration and Conciliation Act, 1996**.","c. **Venue and Jurisdiction**","The venue for the arbitration shall be **Chennai**, India, and the courts in Chennai, India shall have exclusive jurisdiction over any proceedings related to the arbitration.","The decision of the arbitrator shall be final and binding on both parties, and the award may be enforced in any court of competent jurisdiction.","d. **Costs of Arbitration**","The costs of the arbitration, including the arbitrator’s fees, administrative fees, and other reasonable expenses, shall be borne equally by both parties unless the arbitrator rules otherwise in the award.","Each party shall bear its own legal costs and expenses unless otherwise directed by the arbitrator.","e. **Interim Relief**","Notwithstanding the provisions for dispute resolution, either party may seek interim relief, such as injunctive or provisional measures, from a court of competent jurisdiction to prevent irreparable harm or to preserve the status quo pending the resolution of the dispute."]],
+["Signatures",["By signing below, both parties acknowledge and agree to the terms, conditions, and obligations outlined in this Agreement. Each party warrants that they have the necessary authority to enter into and bind the respective party to this Agreement.","This Agreement shall become effective as of the Effective Date once it has been duly executed by both parties.","**For Sage GFX Solutions (Service Provider)**\nName: ______________________________\nTitle: _______________________________\nSignature: ___________________________\nDate: _______________________________","**For the Customer**\nName: ______________________________\nTitle: _______________________________\nSignature: ___________________________\nDate: _______________________________"]]
+];
+function agBlocks(){
+  var V=function(i){return $(i).value.trim()||"__________"};
+  var R={late:V("al"),ld:V("ald"),yrs:V("ay"),dn:V("adn"),an:V("aar"),inst:V("ai")};
+  var d=$("ae").value?new Date($("ae").value):new Date(),n=d.getDate();
+  var sf=(n%10==1&&n!=11)?"st":(n%10==2&&n!=12)?"nd":(n%10==3&&n!=13)?"rd":"th";
+  var ds=n+sf+" day of "+d.toLocaleDateString("en-IN",{month:"long",year:"numeric"}).replace(" ",", ");
+  var B=[["t","Service Agreement"],["p","This Service Agreement (hereinafter referred to as the “Agreement”) is entered into on this "+ds+" (“Effective Date”), by and between"],["p",$("apv").value.trim()],["p","and"],["p",V("cn")+", S/o. "+V("af")+", aged "+V("aa")+" years representing "+V("co")+", having its principal office at "+V("ad")+", hereinafter referred to as the “Customer.”"],["p","The parties hereby agree to the terms and conditions set forth in this Agreement as follows:"]];
+  SEC.forEach(function(s,i){
+    B.push(["h",(i+1)+". "+s[0]]);
+    s[1].forEach(function(p){
+      if(p==="{scope}"){$("asc").value.split("\n").forEach(function(l){if(l.trim())B.push(["p",l])})}
+      else B.push(["p",p.replace(/\{(\w+)\}/g,function(m,k){return R[k]})]);
+    });
+  });
+  return B;
+}
+function agRender(){
+  var h="";
+  agBlocks().forEach(function(b){
+    var s=esc(b[1]).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\n/g,"<br>");
+    h+=b[0]=="t"?'<div class="ti">'+s+"</div>":b[0]=="h"?"<h4>"+s+"</h4>":"<p>"+s+"</p>";
+  });
+  $("agp").innerHTML=h;
+  try{localStorage.setItem("sgfx_prov",$("apv").value)}catch(e){}
+}
+function agText(){return agBlocks().map(function(b){return b[1].replace(/\*\*/g,"")}).join("\n\n")}
+function agMsg(){
+  var x=data();
+  return "Hi "+(x.cn||"there")+", thank you for accepting our proposal for "+(x.co||"your business")+"! 🙏\n\nNext step: please review the Service Agreement (attached).\n\nKey terms:\n• Services: "+x.items.map(function(i){return i[0]}).join(", ")+"\n• Fees as per the proposal, plus 18% GST\n• Minimum commitment: 6 months, 100% prepaid\n\nKindly sign and send it back. Happy to answer any questions.\n\nRegards,\n"+x.sn+"\nSage GFX Digital Solutions";
+}
+$("awa").onclick=function(){if(!okWa(0,"msg2"))return;go(waUrl($("cw").value,agMsg()));sayTo("msg2","Opening WhatsApp... attach the agreement PDF in the chat.")};
+$("aem").onclick=function(){var x=data();if(!x.ce||x.ce.indexOf("@")<1){sayTo("msg2","Enter the client email on the Proposal tab.");return}location.href="mailto:"+encodeURIComponent(x.ce)+"?subject="+encodeURIComponent("Service Agreement: Sage GFX Digital Solutions & "+(x.co||"your company"))+"&body="+encodeURIComponent(agMsg());sayTo("msg2","Opening your email app... attach the agreement PDF.")};
+$("acp").onclick=function(){try{navigator.clipboard.writeText(agText()).then(function(){sayTo("msg2","Agreement copied.")},function(){sayTo("msg2","Copy blocked by browser.")})}catch(e){sayTo("msg2","Copy blocked by browser.")}};
+document.addEventListener("input",function(){if(!$("agv").hidden)agRender()});
+</script>
+</body>
+</html>
